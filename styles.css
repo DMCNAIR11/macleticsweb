@@ -422,3 +422,8 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 .gallery .device { box-shadow: 0 30px 50px -30px rgba(14, 22, 38, .55), 0 0 0 1px rgba(255,255,255,.12) inset, 0 0 0 2px #1C2433; }
 @media (min-width: 1240px) { .gallery { padding-left: calc((100vw - var(--wrap)) / 2 + 28px); } }
 .link-btn { text-align: left; }
+
+/* Pick or Pass page: coming-soon chip on dark hero, large icon in place of a phone fan */
+.on-dark .chip { color: #fff; border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
+.hero-icon { display: grid; place-items: center; }
+.hero-icon img { width: min(260px, 60vw); height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 24px 60px -18px rgba(0,0,0,.7); }

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pick or Pass — Mind of Mart LLC</title>
+<meta name="description" content="Pick or Pass, by Mind of Mart LLC: swipe your sports picks, build recipe books from the stats you trust, and follow live games. Coming soon.">
+<meta property="og:title" content="Pick or Pass — Mind of Mart LLC">
+<meta property="og:description" content="Swipe your sports picks. Build recipe books from the stats you trust. Coming soon from Mind of Mart LLC.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mindofmart.com/pick-or-pass/">
+<meta property="og:image" content="https://mindofmart.com/img/pick-or-pass/icon-192.png">
+<link rel="canonical" href="https://mindofmart.com/pick-or-pass/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<!--
+  Short company-side summary of Pick or Pass. Same copy rules as the rest of
+  the site: say "picks", "analysis", "prediction"; no prices; no claim that
+  the product is or is not gambling. The product's own site is
+  pickorpassapp.com; feature detail lives there, not here.
+  LAUNCH STATE: not in any store yet. While that is true this page shows a
+  "Coming soon" chip and the email signup (interest "updates", source
+  "mindofmart-pickorpass-*"; the waitlist API accepts only ios_launch and
+  updates). When a store listing ships, replace the signup button in the hero
+  with the store badge, as sports-playground/index.html does.
+-->
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/">Studio</a>
+      <a href="/pick-or-pass/" aria-current="page">Pick or Pass</a>
+      <a href="/sports-playground/">Mac's Sports Playground</a>
+      <a href="/press/">Press &amp; Partners</a>
+      <a class="btn btn-white" href="/press/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="showcase on-dark">
+    <div class="wrap">
+      <div>
+        <div class="app-id">
+          <img src="/img/pick-or-pass/icon-192.png" alt="" width="56" height="56">
+          <div><b>Pick or Pass</b><span>By Mind of Mart LLC</span></div>
+        </div>
+        <h1>Swipe your picks.</h1>
+        <p class="lede">Pick or Pass turns each day's games into a deck of cards. Swipe to take a side, or pass. Build recipe books from the stats you trust, test them on past games, and follow your picks as the games play out.</p>
+        <p><span class="chip">Coming soon</span></p>
+        <div class="actions">
+          <button type="button" class="btn btn-white" data-signup data-interest="updates" data-source="mindofmart-pickorpass-hero">Get launch news</button>
+          <a class="btn btn-line" href="https://pickorpassapp.com/" rel="noopener">pickorpassapp.com ↗</a>
+        </div>
+        <p class="meta">Free to start · Ages 18+</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true"><img src="/img/pick-or-pass/icon-192.png" alt="" width="192" height="192"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What it does</p>
+        <h2>A deck, your books, and the live game</h2>
+      </div>
+      <div class="feature-list">
+        <div>
+          <h3>Your deck</h3>
+          <p>One card at a time, with the matchup and the stats that matter. Swipe left or right to take a side, or up to pass. Change your mind any time before the game starts, and save the picks you want to keep.</p>
+        </div>
+        <div>
+          <h3>Recipe books</h3>
+          <p>Start from ready-made recipes for each sport and combine them into a book that reflects how you read a game. Test a book against past games, and see which cards in your deck match it.</p>
+        </div>
+        <div>
+          <h3>Live games, stats and friends</h3>
+          <p>Live scores, game stats and team and player stats across football, basketball, baseball, hockey and soccer. Follow friends and crews, and see how the best swipers and the best books are doing.</p>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:24px">
+        <a class="btn btn-primary" href="https://pickorpassapp.com/" rel="noopener">Pick or Pass website ↗</a>
+        <a class="btn btn-ghost" href="/sports-playground/">Also from us: Mac's Sports Playground</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft tight">
+    <div class="wrap">
+      <p class="notice">Ages 18+. Pick or Pass is a sports prediction and analysis app. Features vary by country. Pick or Pass is not affiliated with or endorsed by any league or team. Use of the app is subject to its <a href="https://pickorpassapp.com/terms" rel="noopener">Terms of Use</a> and <a href="https://pickorpassapp.com/privacy" rel="noopener">Privacy Policy</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-signup">
+      <div>
+        <strong>Get product updates</strong>
+        <p>Launch news from Mind of Mart and Mac's Sports Playground, including the day it lands on the App Store. Only product news. See our <a href="https://macletics.com/privacy">Privacy Policy</a>.</p>
+      </div>
+      <form class="signup-inline" data-signup-form data-interest="updates" data-source="mindofmart-footer" novalidate>
+        <div class="signup-row">
+          <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button type="submit" class="btn btn-primary">Sign up</button>
+        </div>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+        <p class="signup-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="cols">
+      <div class="about">
+        <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
+        <p>An independent software studio. Home of Macletics, Mac's Sports Playground and Pick or Pass.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="/sports-playground/">Mac's Sports Playground</a></li>
+          <li><a href="/pick-or-pass/">Pick or Pass</a></li>
+          <li><a href="https://macletics.com/">macletics.com ↗</a></li>
+          <li><a href="https://macletics.com/support.html">App support ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/press/">Press &amp; Partners</a></li>
+          <li><a href="/press/#contact">Contact</a></li>
+          <li><a href="mailto:administration@mindofmart.com">administration@mindofmart.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/MacSportsPlay" rel="noopener">X</a></li>
+          <li><a href="https://instagram.com/macssportsplayground" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@macssportsplayground" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@MacsSportsPlayground" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://macletics.com/terms">Terms of Use</a></li>
+          <li><a href="https://macletics.com/privacy">Privacy Policy</a></li>
+          <li><a href="https://macletics.com/delete-account.html">Delete your account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Mind of Mart LLC. All rights reserved.</span>
+      <span>Mind of Mart apps are sports prediction and analysis platforms. Ages 18+.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
+    if (!t || !n) return;
+    t.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<script src="/signup.js" defer></script>
+</body>
+</html>
