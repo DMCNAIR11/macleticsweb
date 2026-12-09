@@ -427,3 +427,7 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 .on-dark .chip { color: #fff; border-color: rgba(255,255,255,.45); background: rgba(255,255,255,.08); }
 .hero-icon { display: grid; place-items: center; }
 .hero-icon img { width: min(260px, 60vw); height: auto; aspect-ratio: 1; border-radius: 22%; box-shadow: 0 24px 60px -18px rgba(0,0,0,.7); }
+
+/* Pick or Pass gallery: wide web-capture figures show whole, not cropped to phone ratio */
+.gallery figure.wide { flex-basis: 340px; }
+.gallery figure.wide .device img { aspect-ratio: auto; object-fit: contain; height: auto; }
