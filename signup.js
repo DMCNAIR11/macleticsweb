@@ -27,7 +27,7 @@
   var COPY = {
     ios_launch: {
       title: "Get notified when it's on the App Store",
-      body: "Mac's Sports Playground is on Google Play now. Leave your email and we'll send you a note the day the iPhone version is ready.",
+      body: "Leave your email and we'll send you a note the day the iPhone version is ready.",
       button: "Notify me",
       done: "You're on the list. We'll email you the day it's on the App Store."
     },
