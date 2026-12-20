@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator console — Pick or Pass — Mind of Mart LLC</title>
+<meta name="description" content="Sign in to see how your Pick or Pass creator code is doing.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://mindofmart.com/creators/console/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <a href="/">Studio</a>
+      <a href="/pick-or-pass/">Pick or Pass</a>
+      <a href="/sports-playground/">Mac's Sports Playground</a>
+      <a href="/press/">Press &amp; Partners</a>
+      <a class="btn btn-white" href="/press/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="tight">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Pick or Pass creators</p>
+        <h1>Creator console</h1>
+        <p class="muted" id="status" role="status" aria-live="polite">Loading…</p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-primary" id="sign-in" hidden>Sign in with your Pick or Pass account</button>
+        <button type="button" class="btn btn-ghost" id="sign-out" hidden>Sign out</button>
+      </div>
+      <div id="codes"></div>
+      <noscript><p>The creator console needs JavaScript.</p></noscript>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-signup">
+      <div>
+        <strong>Get product updates</strong>
+        <p>Launch news from Mind of Mart and Mac's Sports Playground, including the day it lands on the App Store. Only product news. See our <a href="https://macletics.com/privacy">Privacy Policy</a>.</p>
+      </div>
+      <form class="signup-inline" data-signup-form data-interest="updates" data-source="mindofmart-footer" novalidate>
+        <div class="signup-row">
+          <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required>
+          <button type="submit" class="btn btn-primary">Sign up</button>
+        </div>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+        <p class="signup-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="cols">
+      <div class="about">
+        <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
+        <p>An independent software studio. Home of Macletics, Mac's Sports Playground and Pick or Pass.</p>
+      </div>
+      <div>
+        <h4>Products</h4>
+        <ul>
+          <li><a href="/sports-playground/">Mac's Sports Playground</a></li>
+          <li><a href="/pick-or-pass/">Pick or Pass</a></li>
+          <li><a href="https://macletics.com/">macletics.com ↗</a></li>
+          <li><a href="https://macletics.com/support.html">App support ↗</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="/press/">Press &amp; Partners</a></li>
+          <li><a href="/press/#contact">Contact</a></li>
+          <li><a href="mailto:administration@mindofmart.com">administration@mindofmart.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://x.com/MacSportsPlay" rel="noopener">X</a></li>
+          <li><a href="https://instagram.com/macssportsplayground" rel="noopener">Instagram</a></li>
+          <li><a href="https://tiktok.com/@macssportsplayground" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@MacsSportsPlayground" rel="noopener">YouTube</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="https://macletics.com/terms">Terms of Use</a></li>
+          <li><a href="https://macletics.com/privacy">Privacy Policy</a></li>
+          <li><a href="https://macletics.com/delete-account.html">Delete your account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <span>© 2026 Mind of Mart LLC. All rights reserved.</span>
+      <span>Mind of Mart apps are sports prediction and analysis platforms. Ages 18+.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
+    if (!t || !n) return;
+    t.addEventListener('click', function () {
+      var open = n.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+</script>
+
+<script src="/creators/console/console.js" defer></script>
+<script src="/signup.js" defer></script>
+</body>
+</html>
