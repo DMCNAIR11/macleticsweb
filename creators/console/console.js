@@ -72,16 +72,44 @@
     });
   }
 
-  function table(months) {
+  function table(headings, rows) {
     var out = el('table', undefined, 'console-table');
     var head = out.createTHead().insertRow();
-    ['Month', 'Codes redeemed', 'Of those, paid'].forEach(function (t) { head.appendChild(el('th', t)); });
+    headings.forEach(function (t) { head.appendChild(el('th', t)); });
     var body = out.createTBody();
-    months.forEach(function (m) {
+    rows.forEach(function (values) {
       var row = body.insertRow();
-      [m.month, m.redeemed, m.paid].forEach(function (v) { row.appendChild(el('td', String(v))); });
+      values.forEach(function (v) { row.appendChild(el('td', String(v))); });
     });
     return out;
+  }
+
+  function money(amount) {
+    return '$' + Number(amount).toFixed(2);
+  }
+
+  function statList(pairs) {
+    var stats = el('dl', undefined, 'console-stats');
+    pairs.forEach(function (pair) {
+      var stat = el('div');
+      stat.appendChild(el('dt', pair[0]));
+      stat.appendChild(el('dd', String(pair[1])));
+      stats.appendChild(stat);
+    });
+    return stats;
+  }
+
+  function earnings(box, e) {
+    box.appendChild(el('h3', 'Earnings'));
+    box.appendChild(statList([['Earned so far', money(e.earned)], ['On hold', money(e.on_hold)],
+      ['Cleared the hold', money(e.ready)]]));
+    box.appendChild(el('p', 'In US dollars, on what we receive after store fees and tax. Each payment is held ' +
+      'before it clears, and a refunded payment earns nothing. These are estimates until paid. Payouts are not ' +
+      'shown here yet.', 'muted'));
+    if (e.months.length) {
+      box.appendChild(table(['Month of payment', 'Earned', 'Of that, on hold'],
+        e.months.map(function (m) { return [m.month, money(m.earned), money(m.on_hold)]; })));
+    }
   }
 
   function show(list) {
@@ -91,18 +119,15 @@
       box.appendChild(el('h2', c.code));
       box.appendChild(el('p', (c.is_active ? 'Active. ' : 'Switched off. ') + c.offer.free_backtests +
         ' free back tests for new members who enter it.', 'muted'));
-      var stats = el('dl', undefined, 'console-stats');
-      [['Codes redeemed', c.redeemed], ['Paid subscribers so far', c.paid_subscribers]].forEach(function (pair) {
-        var stat = el('div');
-        stat.appendChild(el('dt', pair[0]));
-        stat.appendChild(el('dd', String(pair[1])));
-        stats.appendChild(stat);
-      });
-      box.appendChild(stats);
-      if (c.months.length) box.appendChild(table(c.months));
+      box.appendChild(statList([['Codes redeemed', c.redeemed], ['Paid subscribers so far', c.paid_subscribers]]));
+      if (c.months.length) {
+        box.appendChild(table(['Month redeemed', 'Codes redeemed', 'Of those, paid'],
+          c.months.map(function (m) { return [m.month, m.redeemed, m.paid]; })));
+      }
+      if (c.earnings) earnings(box, c.earnings);
       codes.appendChild(box);
     });
-    status.textContent = 'Earnings and payouts are not shown here yet.';
+    status.textContent = '';
   }
 
   function load() {
