@@ -88,6 +88,8 @@
     return '$' + Number(amount).toFixed(2);
   }
 
+  var METHODS = { stripe: 'Stripe', ach: 'Bank transfer', zelle: 'Zelle', other: 'Other' };
+
   function statList(pairs) {
     var stats = el('dl', undefined, 'console-stats');
     pairs.forEach(function (pair) {
@@ -102,13 +104,18 @@
   function earnings(box, e) {
     box.appendChild(el('h3', 'Earnings'));
     box.appendChild(statList([['Earned so far', money(e.earned)], ['On hold', money(e.on_hold)],
-      ['Cleared the hold', money(e.ready)]]));
+      ['Paid to you', money(e.paid || 0)]]));
     box.appendChild(el('p', 'In US dollars, on what we receive after store fees and tax. Each payment is held ' +
-      'before it clears, and a refunded payment earns nothing. These are estimates until paid. Payouts are not ' +
-      'shown here yet.', 'muted'));
+      'before it clears, and a refunded payment earns nothing; one refunded after you were paid comes out of your next payment. ' +
+      'Payments are sent monthly once $25 or more has cleared. These are estimates until paid.', 'muted'));
     if (e.months.length) {
       box.appendChild(table(['Month of payment', 'Earned', 'Of that, on hold'],
         e.months.map(function (m) { return [m.month, money(m.earned), money(m.on_hold)]; })));
+    }
+    if (e.payouts && e.payouts.length) {
+      box.appendChild(el('h3', 'Payments to you'));
+      box.appendChild(table(['Date', 'Amount', 'Sent by'],
+        e.payouts.map(function (p) { return [p.paid_on, money(p.amount), METHODS[p.method] || p.method]; })));
     }
   }
 
