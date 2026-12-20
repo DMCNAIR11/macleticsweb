@@ -160,12 +160,44 @@
       <form class="apply-form" id="apply-form" novalidate>
         <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
         <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
-        <label>Where you post <small>Links or handles</small> <textarea name="links" maxlength="500" required></textarea></label>
-        <label>Audience size <small>Optional</small> <input name="audience" maxlength="80"></label>
+        <fieldset>
+          <legend>Where you post <small>At least one, with its follower count</small></legend>
+          <div class="social" data-platform="youtube">
+            <span>YouTube</span>
+            <input aria-label="YouTube handle" placeholder="Handle" maxlength="200">
+            <input aria-label="YouTube followers" placeholder="Followers" maxlength="40">
+          </div>
+          <div class="social" data-platform="tiktok">
+            <span>TikTok</span>
+            <input aria-label="TikTok handle" placeholder="Handle" maxlength="200">
+            <input aria-label="TikTok followers" placeholder="Followers" maxlength="40">
+          </div>
+          <div class="social" data-platform="instagram">
+            <span>Instagram</span>
+            <input aria-label="Instagram handle" placeholder="Handle" maxlength="200">
+            <input aria-label="Instagram followers" placeholder="Followers" maxlength="40">
+          </div>
+          <div class="social" data-platform="x">
+            <span>X</span>
+            <input aria-label="X handle" placeholder="Handle" maxlength="200">
+            <input aria-label="X followers" placeholder="Followers" maxlength="40">
+          </div>
+          <div class="social" data-platform="other">
+            <span>Somewhere else</span>
+            <input aria-label="Somewhere else link" placeholder="Link" maxlength="200">
+            <input aria-label="Somewhere else followers" placeholder="Followers" maxlength="40">
+          </div>
+        </fieldset>
+        <label>Typical views per post or stream <small>Optional</small> <input name="avg_views" maxlength="80"></label>
+        <label>What you cover <small>Sports and kind of content</small> <textarea name="covers" maxlength="500" required></textarea></label>
+        <label>Country <input name="country" autocomplete="country-name" maxlength="60" required></label>
+        <label>State or region <small>Optional</small> <input name="region" autocomplete="address-level1" maxlength="60"></label>
+        <label>Pick or Pass username <small>Optional, if you have one</small> <input name="username" maxlength="64"></label>
+        <label>How you plan to share your code <textarea name="plan" maxlength="2000" required></textarea></label>
         <label>Anything else <small>Optional</small> <textarea name="message" maxlength="2000"></textarea></label>
         <label class="check"><input type="checkbox" name="adult" required> I am 18 or older.</label>
         <input type="text" name="company" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
-        <p class="muted">We use these details only to answer you. See our <a href="https://pickorpassapp.com/privacy">Privacy Policy</a>.</p>
+        <p class="muted">We keep these details to review your application. Ask us to delete them at any time. See our <a href="https://pickorpassapp.com/privacy">Privacy Policy</a>.</p>
         <button type="submit" class="btn btn-primary">Send</button>
         <p class="signup-status" role="status" aria-live="polite"></p>
       </form>
