@@ -115,7 +115,8 @@
     if (e.payouts && e.payouts.length) {
       box.appendChild(el('h3', 'Payments to you'));
       box.appendChild(table(['Date', 'Amount', 'Sent by'],
-        e.payouts.map(function (p) { return [p.paid_on, money(p.amount), METHODS[p.method] || p.method]; })));
+        e.payouts.map(function (p) { return [p.paid_on, money(p.amount),
+          (METHODS[p.method] || p.method) + (p.card_fee ? ' (debit card fee ' + money(p.card_fee) + ' taken off)' : '')]; })));
     }
   }
 
