@@ -117,7 +117,7 @@ section.rule-top { border-top: 1px solid var(--rule); }
   display: none; margin-left: auto; background: none; border: 1px solid rgba(255,255,255,.25);
   border-radius: 6px; padding: 8px 12px; font: inherit; font-size: .85rem; color: #fff; cursor: pointer;
 }
-@media (max-width: 860px) {
+@media (max-width: 1000px) {
   .nav-toggle { display: inline-flex; }
   .site-nav {
     display: none; position: absolute; left: 0; right: 0; top: 100%;
