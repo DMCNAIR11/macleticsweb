@@ -1,6 +1,6 @@
 /* Mind of Mart LLC — shared styles (mindofmart.com)
-   Corporate, light. Studio pages use the cobalt accent; the Mac's Sports
-   Playground panel borrows the product's own navy + amber. Same type and
+   Corporate, light. Studio pages use the cobalt accent.
+   Same type and
    component language as macletics.com so the two sites read as one company. */
 
 :root {
@@ -272,7 +272,7 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 
 /* ---------- Footer ---------- */
 .site-footer { border-top: 1px solid var(--rule); background: var(--bg-soft); padding: 56px 0 36px; }
-.site-footer .cols { display: grid; grid-template-columns: 1.6fr repeat(4, 1fr); gap: 32px; }
+.site-footer .cols { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 32px; }
 .site-footer h4 {
   font-family: "IBM Plex Sans", sans-serif; font-weight: 600; font-size: .85rem;
   color: var(--navy); margin-bottom: 14px;
@@ -336,7 +336,7 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 
 /* ==========================================================================
    Clean, image-led layout shared with macletics.com (its assets/site.css).
-   Screens: /img/app/screens/ (640 x 1320), same files as macletics.com.
+   
    ========================================================================== */
 .panel { display: grid; gap: 14px; align-content: start; }
 .panel h2 { font-size: 1.3rem; }

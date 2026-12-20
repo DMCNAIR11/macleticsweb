@@ -33,7 +33,7 @@
     },
     updates: {
       title: "Get product updates",
-      body: "Launch news, new features and new leagues from Mac's Sports Playground and Mind of Mart. Only product news, never spam.",
+      body: "Launch news, new features and new leagues from Pick or Pass and Mind of Mart. Only product news, never spam.",
       button: "Sign me up",
       done: "You're on the list. Thanks for following along."
     }
