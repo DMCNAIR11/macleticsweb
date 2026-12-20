@@ -431,3 +431,13 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 /* Pick or Pass gallery: wide web-capture figures show whole, not cropped to phone ratio */
 .gallery figure.wide { flex-basis: 340px; }
 .gallery figure.wide .device img { aspect-ratio: auto; object-fit: contain; height: auto; }
+
+/* ---------- Creator console ---------- */
+.console-code { margin-top: 40px; max-width: 720px; }
+.console-stats { display: flex; flex-wrap: wrap; gap: 16px; margin: 20px 0; }
+.console-stats > div { border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 22px; min-width: 200px; }
+.console-stats dt { color: var(--ink-soft); font-size: .9rem; }
+.console-stats dd { font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: 2rem; color: var(--navy); }
+.console-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.console-table th, .console-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
+.btn[hidden] { display: none; }
