@@ -22,7 +22,7 @@
   var API = "https://api2.macletics.com/public/waitlist";
   var FALLBACK = "marketing@mindofmart.com";
   var EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-  var PRIVACY = "https://macletics.com/privacy";
+  var PRIVACY = "https://pickorpassapp.com/privacy";
 
   var COPY = {
     ios_launch: {
