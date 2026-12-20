@@ -37,7 +37,7 @@
       <p class="lede">For people who talk sports with an audience. Share your own code, give your followers more to try, and earn 40% from the subscriptions you bring.</p>
       <p style="margin-top:14px"><span class="chip">Coming soon</span></p>
       <div class="actions" style="margin-top:24px">
-        <a class="btn btn-white" href="mailto:administration@mindofmart.com?subject=Pick%20or%20Pass%20affiliate%20program">Ask to join</a>
+        <a class="btn btn-white" href="#apply">Ask to join</a>
         <a class="btn btn-line" href="/creators/console/">Affiliate sign-in</a>
       </div>
     </div>
@@ -110,7 +110,7 @@
       <div class="feature-list">
         <div>
           <h3>1. Ask to join</h3>
-          <p>Email us with where you post. We agree terms and set up your code.</p>
+          <p>Send the form below with where you post. We agree terms and set up your code.</p>
         </div>
         <div>
           <h3>2. Share your code</h3>
@@ -148,6 +148,27 @@
           <p>Members who have never had a paid plan. Each account can use one code, and not its owner's.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Ask to join</p>
+        <h2>Tell us where you post</h2>
+      </div>
+      <form class="apply-form" id="apply-form" novalidate>
+        <label>Name <input name="name" autocomplete="name" maxlength="80" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Where you post <small>Links or handles</small> <textarea name="links" maxlength="500" required></textarea></label>
+        <label>Audience size <small>Optional</small> <input name="audience" maxlength="80"></label>
+        <label>Anything else <small>Optional</small> <textarea name="message" maxlength="2000"></textarea></label>
+        <label class="check"><input type="checkbox" name="adult" required> I am 18 or older.</label>
+        <input type="text" name="company" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+        <p class="muted">We use these details only to answer you. See our <a href="https://pickorpassapp.com/privacy">Privacy Policy</a>.</p>
+        <button type="submit" class="btn btn-primary">Send</button>
+        <p class="signup-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 
@@ -223,5 +244,6 @@
 </script>
 
 <script src="/signup.js" defer></script>
+<script src="/creators/apply.js" defer></script>
 </body>
 </html>

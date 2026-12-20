@@ -441,3 +441,15 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 .console-table { width: 100%; border-collapse: collapse; font-size: .95rem; }
 .console-table th, .console-table td { text-align: left; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--rule); }
 .btn[hidden] { display: none; }
+
+/* Affiliate "Ask to join" form */
+.apply-form { display: grid; gap: 16px; max-width: 560px; }
+.apply-form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
+.apply-form label small { font-weight: 400; color: var(--ink-soft); }
+.apply-form input:not([type="checkbox"]), .apply-form textarea {
+  font: inherit; font-weight: 400; width: 100%; padding: 11px 13px; color: inherit;
+  border: 1px solid var(--rule); border-radius: 6px; background: #fff;
+}
+.apply-form textarea { min-height: 96px; resize: vertical; }
+.apply-form label.check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
+.apply-form .btn { justify-self: start; }
