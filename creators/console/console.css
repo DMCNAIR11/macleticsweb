@@ -55,6 +55,11 @@
 .console tfoot td { font-weight: 600; }
 .message { background: var(--bg-soft); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; }
 .box .btn { justify-self: start; }
+.box form { display: grid; gap: 12px; max-width: 520px; }
+.box label { display: grid; gap: 6px; font-weight: 500; font-size: .93rem; }
+.box input, .box select { font: inherit; font-weight: 400; width: 100%; padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: 6px; background: var(--bg); color: inherit; min-width: 0; }
+.saved { color: #0F7B4A; font-weight: 500; }
+.failed { color: #B42318; }
 details.box summary { cursor: pointer; font-family: "Sora", sans-serif; font-weight: 600; color: var(--navy); }
 details.box ul { padding-left: 20px; margin-top: 12px; display: grid; gap: 6px; }
 @media (max-width: 960px) { .cards { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }

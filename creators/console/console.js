@@ -218,6 +218,94 @@
       : money(MINIMUM - Math.max(0, due)) + ' more to reach the ' + money(MINIMUM) + ' minimum.', 'fine');
   }
 
+  // One change to the creator's own details. `send` is the fetch options; the reply carries the new values.
+  function save(c, path, send, message, button) {
+    var token = sessionStorage.getItem('creator_token');
+    send.headers = send.headers || {};
+    send.headers.Authorization = 'Bearer ' + token;
+    button.disabled = true;
+    message.className = 'fine';
+    message.textContent = 'Saving…';
+    fetch(API + '/creator/me/' + encodeURIComponent(c.code) + path, send).then(function (res) {
+      if (res.status === 401) return signedOut('Your sign-in has ended. Please sign in again.');
+      return res.json().then(function (data) {
+        button.disabled = false;
+        if (!res.ok) {
+          message.className = 'failed';
+          message.textContent = (data.detail && data.detail.message) || 'That could not be saved.';
+          return;
+        }
+        ['profile', 'payment', 'tax_form'].forEach(function (key) { if (data[key]) c[key] = data[key]; });
+        if (data.profile) c.name = data.profile.name;
+        render();
+        var done = view.querySelector('[data-saved="' + path + '"]');
+        if (done) done.textContent = 'Saved.';
+      });
+    }).catch(function () {
+      button.disabled = false;
+      message.className = 'failed';
+      message.textContent = 'That could not be saved. Please try again.';
+    });
+  }
+
+  function json(method, body) {
+    return { method: method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) };
+  }
+
+  function field(form, label, type, value) {
+    var wrap = add(form, 'label', label);
+    var input = add(wrap, 'input');
+    input.type = type;
+    if (value) input.value = value;
+    return input;
+  }
+
+  function choice(form, label, options, value) {
+    var wrap = add(form, 'label', label);
+    var select = add(wrap, 'select');
+    options.forEach(function (o) { add(select, 'option', o[1]).value = o[0]; });
+    if (value) select.value = value;
+    return select;
+  }
+
+  // A form with its button and message line; `submit(message, button)` runs on submit.
+  function formIn(parent, path, label, build) {
+    var form = add(parent, 'form');
+    form.noValidate = true;
+    var submit = build(form);
+    var button = add(form, 'button', label, 'btn btn-primary');
+    button.type = 'submit';
+    var message = add(form, 'p', '', 'saved');
+    message.setAttribute('role', 'status');
+    message.setAttribute('data-saved', path);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      submit(message, button);
+    });
+  }
+
+  var LINKS = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['x', 'X'], ['twitch', 'Twitch'],
+    ['website', 'Website']];
+
+  function when(iso) {
+    return new Date(iso + (/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? '' : 'Z')).toLocaleDateString('en-US',
+      { month: 'short', day: 'numeric', year: 'numeric' });
+  }
+
+  function paymentForm(c) {
+    var p = c.payment || {};
+    var out = box(view, 'How you want to be paid');
+    add(out, 'p', p.method ? 'Now: ' + (METHODS[p.method] || p.method) + ', ' + p.contact : 'Not set yet.', 'fine');
+    formIn(out, '/payment', 'Save payment details', function (form) {
+      var method = choice(form, 'Method', [['zelle', 'Zelle'], ['ach', 'Bank transfer'], ['stripe', 'Stripe']], p.method);
+      var contact = field(form, 'Email (for Zelle, a phone number also works)', 'text', p.contact);
+      add(form, 'p', 'Never enter bank account or routing numbers here. For a bank transfer we will write to you.', 'fine');
+      return function (message, button) {
+        save(c, '/payment', json('PUT', { method: method.value, contact: contact.value }), message, button);
+      };
+    });
+  }
+
   function offerLines(c) {
     var out = [c.offer.free_backtests + ' free back tests when they enter your code'];
     var extra = c.offer.extra_backtests_per_day || {};
@@ -277,9 +365,12 @@
       var two = add(view, 'div', undefined, 'two');
       nextPayment(two, e);
       var tax = box(two, 'Before your first payment');
-      add(tax, 'p', 'We need your W-9 (in the US) or W-8BEN (outside the US) on file.');
-      add(tax, 'p', 'Write to ' + HELP + ' and we will tell you how to send it. Do not put bank or tax details in an ' +
-        'ordinary message.', 'fine');
+      var form = c.tax_form || {};
+      add(tax, 'p', form.received_on ? 'Your tax form is on file.'
+        : form.uploaded_at ? 'Your tax form is uploaded. We are checking it.'
+          : 'We need your W-9 (in the US) or W-8BEN (outside the US).');
+      if (!form.received_on) add(add(tax, 'p'), 'a', 'Go to Tax form').href = '#tax';
+      paymentForm(c);
       var past = box(view, 'Payment history');
       if (e.payouts && e.payouts.length) {
         table(past, ['Date', 'Amount', 'Sent by'],
@@ -341,13 +432,70 @@
       });
     },
 
+    profile: function (c) {
+      var p = c.profile || { name: c.name, socials: {} };
+      heading('Profile', 'Your details. Your code and terms are set by us.');
+      var out = box(view, 'Your details');
+      formIn(out, '/profile', 'Save profile', function (form) {
+        var name = field(form, 'Name (followers see this when they enter your code)', 'text', p.name);
+        name.maxLength = 80;
+        var mail = field(form, 'Contact email', 'email', p.email);
+        var links = LINKS.map(function (l) {
+          var input = field(form, l[1], 'url', (p.socials || {})[l[0]]);
+          input.placeholder = 'https://';
+          return [l[0], input];
+        });
+        return function (message, button) {
+          var socials = {};
+          links.forEach(function (l) { socials[l[0]] = l[1].value; });
+          var body = { name: name.value, socials: socials };
+          if (mail.value) body.email = mail.value;
+          save(c, '/profile', json('PATCH', body), message, button);
+        };
+      });
+    },
+
+    tax: function (c) {
+      var form = c.tax_form || {};
+      heading('Tax form', 'Needed once, before your first payment.');
+      var state = box(view, 'Status');
+      add(state, 'p', form.received_on ? 'Received and on file.'
+        : form.uploaded_at ? 'Uploaded ' + when(form.uploaded_at) + ' (' + String(form.type).toUpperCase() +
+          '). We are checking it.' : 'Nothing uploaded yet.');
+      var out = box(view, 'Upload your form');
+      add(out, 'p', 'US creators send a W-9. Creators outside the US send a W-8BEN. Both are free from irs.gov.');
+      formIn(out, '/tax-form', 'Upload', function (node) {
+        var type = choice(node, 'Form', [['w9', 'W-9 (US)'], ['w8ben', 'W-8BEN (outside the US)']], form.type);
+        var file = field(node, 'PDF, JPG or PNG, 4 MB at most', 'file');
+        file.accept = '.pdf,.jpg,.jpeg,.png';
+        return function (message, button) {
+          if (!file.files.length) {
+            message.className = 'failed';
+            message.textContent = 'Choose a file first.';
+            return;
+          }
+          if (file.files[0].size > 4 * 1024 * 1024) {
+            message.className = 'failed';
+            message.textContent = 'The file must be 4 MB or smaller.';
+            return;
+          }
+          var data = new FormData();
+          data.append('form_type', type.value);
+          data.append('file', file.files[0]);
+          save(c, '/tax-form', { method: 'POST', body: data }, message, button);
+        };
+      });
+      add(out, 'p', 'The file is stored privately and encrypted. This page cannot show it back to you.', 'fine');
+    },
+
     help: function (c) {
       heading('Help');
       var ask = box(view, 'Contact us');
       add(ask, 'p', 'Questions about your code, your numbers or a payment: ' + HELP + '. Include your code, ' + c.code + '.');
       copyButton(ask, 'Copy email address', HELP);
       var change = box(view, 'Changes to your account');
-      add(change, 'p', 'To change your code, your terms or how you are paid, write to the same address.');
+      add(change, 'p', 'You can change your name, email, links and payment details yourself. To change your code or ' +
+        'your terms, write to the same address.');
     }
   };
 
