@@ -432,68 +432,6 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 .gallery figure.wide { flex-basis: 340px; }
 .gallery figure.wide .device img { aspect-ratio: auto; object-fit: contain; height: auto; }
 
-/* ---------- Creator console ---------- */
-.console-top { background: var(--navy); color: #fff; padding: 44px 0 112px; }
-.console-top .wrap { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
-.console-top h1 { color: #fff; font-size: clamp(1.8rem, 4vw, 2.6rem); overflow-wrap: anywhere; }
-.console-top .eyebrow { color: #8FA8FF; }
-.console-status { color: var(--navy-muted); margin-top: 8px; }
-.console-body { padding: 0 0 72px; background: var(--bg-soft); }
-#codes { margin-top: -72px; }
-#codes:empty { margin-top: 0; }
-.console-code { display: grid; gap: 20px; margin-bottom: 48px; }
-.console-code > * { min-width: 0; }
-.console-hero {
-  display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px; border-radius: 16px; color: #fff;
-  background: radial-gradient(600px 320px at 90% 0%, rgba(46, 91, 255, .45), transparent 70%), var(--navy-2);
-  box-shadow: 0 24px 48px -28px rgba(14, 22, 38, .7); border: 1px solid var(--navy-line);
-}
-.console-hero-head { display: flex; align-items: center; gap: 12px; }
-.console-hero .chip { color: #fff; border-color: rgba(255,255,255,.4); }
-.console-hero .chip.live { color: #0F6E47; border-color: #BFE8D3; }
-.console-label { font-size: .8rem; font-weight: 600; color: var(--navy-muted); }
-.console-big-code { font-family: "IBM Plex Mono", monospace; font-weight: 500; font-size: clamp(2rem, 6vw, 3.2rem); color: var(--amber); margin: 8px 0 18px; overflow-wrap: anywhere; }
-.console-gives ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
-.console-gives li { padding-left: 22px; position: relative; }
-.console-gives li::before { content: "✓"; position: absolute; left: 0; color: var(--amber); }
-.console-share { margin-top: 16px; font-size: .86rem; color: var(--navy-muted); overflow-wrap: anywhere; }
-.console-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-.console-stats > div, .console-panel { background: var(--bg); border: 1px solid var(--rule); border-radius: var(--radius); box-shadow: var(--shadow); min-width: 0; }
-.console-stats > div { padding: 18px 20px; }
-.console-stats dt { color: var(--ink-soft); font-size: .88rem; }
-.console-stats dd { font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: 1.9rem; color: var(--navy); }
-.console-stats dd.console-note { font-family: "IBM Plex Sans", system-ui, sans-serif; font-weight: 400; font-size: .8rem; color: var(--ink-soft); }
-.console-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.console-panel { padding: 22px 24px; display: grid; gap: 12px; align-content: start; }
-.console-wide { grid-column: 1 / -1; }
-.console-amount { font-family: "Sora", system-ui, sans-serif; font-weight: 700; font-size: 2.2rem; color: var(--navy); }
-.console-track { height: 10px; border-radius: 99px; background: var(--accent-wash); overflow: hidden; }
-.console-track div { height: 100%; background: var(--accent); }
-.console-fine { font-size: .84rem; color: var(--ink-soft); }
-.console-steps { list-style: none; counter-reset: step; display: grid; gap: 14px; }
-.console-steps li { counter-increment: step; position: relative; padding-left: 40px; display: grid; }
-.console-steps li::before { content: counter(step); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-wash); color: var(--accent-text); font-weight: 600; font-size: .85rem; display: grid; place-items: center; }
-.console-steps span { color: var(--ink-soft); font-size: .9rem; }
-.console-chart { display: flex; gap: 18px; align-items: flex-end; overflow-x: auto; min-height: 170px; border-bottom: 1px solid var(--rule); }
-.console-column { display: grid; gap: 6px; justify-items: center; padding-bottom: 8px; min-width: 64px; }
-.console-bars { display: flex; gap: 6px; align-items: flex-end; }
-.console-bar { display: grid; justify-items: center; font-size: .75rem; color: var(--ink-soft); }
-.console-bar i { display: block; width: 22px; border-radius: 5px 5px 0 0; min-height: 3px; }
-.console-bar.redeemed i, .console-key .redeemed::before { background: var(--accent); }
-.console-bar.paid i, .console-key .paid::before { background: var(--amber); }
-.console-month { font-size: .78rem; color: var(--ink-soft); white-space: nowrap; }
-.console-key { display: flex; flex-wrap: wrap; gap: 18px; font-size: .84rem; color: var(--ink-soft); }
-.console-key span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
-.console-scroll { overflow-x: auto; }
-.console-table { width: 100%; border-collapse: collapse; font-size: .93rem; }
-.console-table th, .console-table td { text-align: left; padding: 9px 12px 9px 0; border-bottom: 1px solid var(--rule); }
-@media (max-width: 860px) {
-  .console-hero, .console-grid { grid-template-columns: 1fr; }
-  .console-stats { grid-template-columns: 1fr 1fr; }
-  .console-hero { padding: 22px; }
-}
-.btn[hidden] { display: none; }
-
 /* Affiliate "Ask to join" form */
 .apply-form { display: grid; gap: 16px; max-width: 560px; }
 .apply-form label { display: grid; gap: 6px; font-weight: 500; font-size: .95rem; }
