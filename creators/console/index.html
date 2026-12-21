@@ -12,113 +12,48 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v=3">
+<link rel="stylesheet" href="/creators/console/console.css?v=3">
 </head>
-<body>
+<body class="console">
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <a href="/">Studio</a>
-      <a href="/pick-or-pass/">Pick or Pass</a>
-      <a href="/creators/">Affiliates</a>
-      <a href="/press/">Press &amp; Partners</a>
-      <a class="btn btn-white" href="/press/#contact">Contact</a>
-    </nav>
+<header class="bar">
+  <a class="bar-brand" href="/">Pick or Pass <span>Creator console</span></a>
+  <div class="bar-right">
+    <select id="code-picker" aria-label="Which code" hidden></select>
+    <button type="button" class="btn btn-line" id="sign-out" hidden>Sign out</button>
   </div>
 </header>
 
-<main>
-
-  <section class="console-top">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow">Pick or Pass creators</p>
-        <h1 id="title">Creator console</h1>
-        <p class="console-status" id="status" role="status" aria-live="polite">Loading…</p>
-      </div>
-      <div class="actions">
-        <button type="button" class="btn btn-amber" id="sign-in" hidden>Sign in with your Pick or Pass account</button>
-        <button type="button" class="btn btn-line" id="sign-out" hidden>Sign out</button>
-      </div>
-    </div>
-  </section>
-
-  <section class="console-body">
-    <div class="wrap">
-      <div id="codes"></div>
-      <noscript><p>The creator console needs JavaScript.</p></noscript>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap">
-    <div class="footer-signup">
-      <div>
-        <strong>Get product updates</strong>
-        <p>Launch news from Mind of Mart and Pick or Pass. Only product news. See our <a href="https://pickorpassapp.com/privacy">Privacy Policy</a>.</p>
-      </div>
-      <form class="signup-inline" data-signup-form data-interest="updates" data-source="mindofmart-footer" novalidate>
-        <div class="signup-row">
-          <input type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-label="Email address" required>
-          <button type="submit" class="btn btn-primary">Sign up</button>
-        </div>
-        <input type="text" name="company" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
-        <p class="signup-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-    <div class="cols">
-      <div class="about">
-        <a class="wordmark" href="/">Mind of Mart <span class="llc">LLC</span></a>
-        <p>An independent software studio. Home of Macletics and Pick or Pass.</p>
-      </div>
-      <div>
-        <h4>Products</h4>
-        <ul>
-          <li><a href="/pick-or-pass/">Pick or Pass</a></li>
-          <li><a href="mailto:support@macletics.com">App support</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="/creators/">Affiliate program</a></li>
-          <li><a href="/press/">Press &amp; Partners</a></li>
-          <li><a href="/press/#contact">Contact</a></li>
-          <li><a href="mailto:administration@mindofmart.com">administration@mindofmart.com</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <ul>
-          <li><a href="https://pickorpassapp.com/terms">Terms of Use</a></li>
-          <li><a href="https://pickorpassapp.com/privacy">Privacy Policy</a></li>
-          <li><a href="https://pickorpassapp.com/delete-account">Delete your account</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="base">
-      <span>© 2026 Mind of Mart LLC. All rights reserved.</span>
-      <span>Mind of Mart apps are sports prediction and analysis platforms. Ages 18+.</span>
-    </div>
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <p class="eyebrow">Pick or Pass creators</p>
+    <h1>Creator console</h1>
+    <p id="status" role="status" aria-live="polite">Loading…</p>
+    <button type="button" class="btn btn-amber" id="sign-in" hidden>Sign in with your Pick or Pass account</button>
+    <ul>
+      <li>Your code and ready-to-post messages</li>
+      <li>Monthly reports you can download</li>
+      <li>Earnings and payments</li>
+      <li>Guides to promoting your code</li>
+    </ul>
+    <p class="fine">Not a creator yet? <a href="/creators/">Ask to join</a>.</p>
+    <noscript><p>The creator console needs JavaScript.</p></noscript>
   </div>
-</footer>
+</div>
 
-<script>
-  (function () {
-    var t = document.querySelector('.nav-toggle'), n = document.getElementById('site-nav');
-    if (!t || !n) return;
-    t.addEventListener('click', function () {
-      var open = n.classList.toggle('open');
-      t.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
-  })();
-</script>
+<div class="shell" id="shell" hidden>
+  <nav class="side" aria-label="Console">
+    <a href="#overview" data-view="overview">Overview</a>
+    <a href="#reports" data-view="reports">Reports</a>
+    <a href="#payments" data-view="payments">Payments</a>
+    <a href="#share" data-view="share">Share kit</a>
+    <a href="#guides" data-view="guides">Guides</a>
+    <a href="#help" data-view="help">Help</a>
+  </nav>
+  <main id="view" tabindex="-1"></main>
+</div>
 
-<script src="/creators/console/console.js" defer></script>
-<script src="/signup.js" defer></script>
+<script src="/creators/console/console.js?v=3" defer></script>
 </body>
 </html>
