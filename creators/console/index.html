@@ -32,17 +32,22 @@
 
 <main>
 
-  <section class="tight">
+  <section class="console-top">
     <div class="wrap">
-      <div class="section-head">
+      <div>
         <p class="eyebrow">Pick or Pass creators</p>
-        <h1>Creator console</h1>
-        <p class="muted" id="status" role="status" aria-live="polite">Loading…</p>
+        <h1 id="title">Creator console</h1>
+        <p class="console-status" id="status" role="status" aria-live="polite">Loading…</p>
       </div>
       <div class="actions">
-        <button type="button" class="btn btn-primary" id="sign-in" hidden>Sign in with your Pick or Pass account</button>
-        <button type="button" class="btn btn-ghost" id="sign-out" hidden>Sign out</button>
+        <button type="button" class="btn btn-amber" id="sign-in" hidden>Sign in with your Pick or Pass account</button>
+        <button type="button" class="btn btn-line" id="sign-out" hidden>Sign out</button>
       </div>
+    </div>
+  </section>
+
+  <section class="console-body">
+    <div class="wrap">
       <div id="codes"></div>
       <noscript><p>The creator console needs JavaScript.</p></noscript>
     </div>
