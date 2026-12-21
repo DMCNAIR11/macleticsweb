@@ -462,8 +462,18 @@
       add(state, 'p', form.received_on ? 'Received and on file.'
         : form.uploaded_at ? 'Uploaded ' + when(form.uploaded_at) + ' (' + String(form.type).toUpperCase() +
           '). We are checking it.' : 'Nothing uploaded yet.');
+      var blank = box(view, 'Get the form');
+      add(blank, 'p', 'Download the official fillable PDF, type into it, sign it, save it, then upload it below.');
+      [['W-9, for creators in the US', 'https://www.irs.gov/pub/irs-pdf/fw9.pdf'],
+       ['W-8BEN, for individuals outside the US', 'https://www.irs.gov/pub/irs-pdf/fw8ben.pdf']].forEach(function (f) {
+        var link = add(add(blank, 'p'), 'a', 'Download ' + f[0]);
+        link.href = f[1];
+        link.target = '_blank';
+        link.rel = 'noopener';
+      });
+      add(blank, 'p', 'The form’s own pages explain each line. We cannot give tax advice. A company outside the US ' +
+        'uses a different form: write to ' + HELP + '.', 'fine');
       var out = box(view, 'Upload your form');
-      add(out, 'p', 'US creators send a W-9. Creators outside the US send a W-8BEN. Both are free from irs.gov.');
       formIn(out, '/tax-form', 'Upload', function (node) {
         var type = choice(node, 'Form', [['w9', 'W-9 (US)'], ['w8ben', 'W-8BEN (outside the US)']], form.type);
         var file = field(node, 'PDF, JPG or PNG, 4 MB at most', 'file');
