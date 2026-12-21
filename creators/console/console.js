@@ -287,6 +287,14 @@
   var LINKS = [['youtube', 'YouTube'], ['tiktok', 'TikTok'], ['instagram', 'Instagram'], ['x', 'X'], ['twitch', 'Twitch'],
     ['website', 'Website']];
 
+  // "youtube.com/me" or "http://..." becomes an https address. Something with no dot, such as a bare @handle, is left
+  // as typed so the server says it is not a link.
+  function asLink(value) {
+    var text = value.trim().replace(/^http:\/\//i, 'https://');
+    if (!text || /^https:\/\//i.test(text)) return text.replace(/^https:/i, 'https:');
+    return /^[^\s\/@:]+\.[^\s@:]+(\/\S*)?$/.test(text) ? 'https://' + text : text;
+  }
+
   function when(iso) {
     return new Date(iso + (/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? '' : 'Z')).toLocaleDateString('en-US',
       { month: 'short', day: 'numeric', year: 'numeric' });
@@ -447,7 +455,7 @@
         });
         return function (message, button) {
           var socials = {};
-          links.forEach(function (l) { socials[l[0]] = l[1].value; });
+          links.forEach(function (l) { socials[l[0]] = asLink(l[1].value); });
           var body = { name: name.value, socials: socials };
           if (mail.value) body.email = mail.value;
           save(c, '/profile', json('PATCH', body), message, button);
