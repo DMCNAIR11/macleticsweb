@@ -407,6 +407,12 @@
       });
     },
 
+    material: function () {
+      heading('Marketing material', 'Banners, post ideas and ready-made copy for your code.');
+      var out = box(view, 'Coming soon');
+      add(out, 'p', 'We are putting this together. Until then, the Share kit has messages you can copy with your code already in them.');
+    },
+
     guides: function (c) {
       heading('Guides', 'How the program works and how to promote your code.');
       [['Getting your first sign-ups', [
@@ -426,6 +432,7 @@
           'You earn a share of what we receive, after store fees and tax, from your followers’ monthly Baller and Franchise payments, for the period in your terms.',
           'Each payment is held before it clears. A refunded payment earns nothing.',
           'We pay monthly once ' + money(MINIMUM) + ' or more has cleared, by Stripe, bank transfer or Zelle.',
+          'There is no fee for bank transfer or Zelle. A debit card payment has its processing fee, 0.75% plus $1.50, taken off the amount, and the payment shows the fee.',
           'A refund after you were paid comes out of your next payment.']],
        ['Promoting honestly', [
           'Say clearly that you earn from your code, such as “#ad” or “I get paid if you subscribe”. US rules require it.',
