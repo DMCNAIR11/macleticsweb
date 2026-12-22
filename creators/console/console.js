@@ -407,6 +407,12 @@
       });
     },
 
+    material: function () {
+      heading('Marketing material', 'Banners, post ideas and ready-made copy for your code.');
+      var out = box(view, 'Coming soon');
+      add(out, 'p', 'We are putting this together. Until then, the Share kit has messages you can copy with your code already in them.');
+    },
+
     guides: function (c) {
       heading('Guides', 'How the program works and how to promote your code.');
       [['Getting your first sign-ups', [
