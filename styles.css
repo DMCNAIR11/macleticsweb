@@ -443,3 +443,8 @@ button.store-btn.soon:hover { border-color: #fff; color: #fff; }
 .apply-form textarea { min-height: 96px; resize: vertical; }
 .apply-form label.check { display: flex; gap: 10px; align-items: center; font-weight: 400; }
 .apply-form .btn { justify-self: start; }
+.apply-form fieldset { border: 0; display: grid; gap: 10px; }
+.apply-form legend { font-weight: 500; font-size: .95rem; margin-bottom: 8px; }
+.apply-form legend small { display: block; font-weight: 400; color: var(--ink-soft); }
+.apply-form .social { display: grid; grid-template-columns: 8.5rem 1fr 8rem; gap: 10px; align-items: center; font-size: .93rem; }
+@media (max-width: 560px) { .apply-form .social { grid-template-columns: 1fr 1fr; } .apply-form .social span { grid-column: 1 / -1; } }
